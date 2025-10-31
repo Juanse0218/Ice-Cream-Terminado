@@ -6,15 +6,15 @@ public class Cliente {
     
     private String nombre;
     private String cedula;
-    private LocalDate fechaNacimiento;
+    private String Email;
     private String telefono;
 
     public Cliente() {}
 
-    public Cliente(String nombre, String cedula, LocalDate fechaNacimiento, String telefono) {
+    public Cliente(String nombre, String cedula, String Email, String telefono) {
         this.nombre = nombre;
         this.cedula = cedula;
-        this.fechaNacimiento = fechaNacimiento;
+        this.Email = Email;
         this.telefono = telefono;
     }
 
@@ -34,12 +34,12 @@ public class Cliente {
         this.cedula = cedula;
     }
 
-    public LocalDate getFechaNacimiento() {
-        return fechaNacimiento;
+    public String getEmail() {
+        return Email;
     }
 
-    public void setFechaNacimiento(LocalDate fechaNacimiento) {
-        this.fechaNacimiento = fechaNacimiento;
+    public void setEmail(String Email) {
+        this.Email = Email;
     }
 
     public String getTelefono() {

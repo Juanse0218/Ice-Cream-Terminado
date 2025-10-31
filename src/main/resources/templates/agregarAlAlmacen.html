@@ -24,6 +24,12 @@
                 <h1>Agregar Helado al Almacén</h1>
                 <p>Registra nuevos helados en el inventario interno</p>
             </div>
+
+            <!-- Botón Regresar con confirmación -->
+            <div class="modal-footer">
+                <button onclick="confirmarRegreso()" type="button" class="btn btn-secondary">Regresar</button>
+            </div>
+
             <!-- Mensaje de Éxito -->
             <div th:if="${mensaje}" class="alert alert-primary alert-dismissible fade show mt-3" role="alert">
                 <span th:text="${mensaje}"></span>
@@ -35,6 +41,7 @@
                 <span th:text="${error}"></span>
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
             </div>
+
             <div class="form-container">
                 <!-- Formulario -->
                 <form action="/agregarAlAlmacen" method="POST" class="add-form shadow-lg">
@@ -68,7 +75,7 @@
                     </div>
                 </form>
 
-                <!-- Tarjeta decorativa / informativa -->
+                <!-- Tarjeta informativa -->
                 <div class="info-card shadow-lg">
                     <h4>Estado del Almacén</h4>
                     <p><strong>Total de helados:</strong> <span th:text="${totalHelados}">0</span></p>
@@ -78,13 +85,17 @@
                     </div>
                     <p>Donde la administración <br> se derrite en eficiencia</p>
                 </div>
-
             </div>
-
         </div>
-
     </div>
+
     <script>
+        function confirmarRegreso() {
+            if (confirm("¿Estás seguro de que quieres regresar?")) {
+                window.location.href = '/reporteOpciones';
+            }
+        }
+
         document.addEventListener("DOMContentLoaded", function () {
             const links = document.querySelectorAll('.menu-item[href]');
             const currentUrl = window.location.pathname;
@@ -98,8 +109,9 @@
             });
         });
     </script>
+
     <script>
-        // Espera 5 segundos y cierra las alertas si están visibles
+        // Cierra las alertas después de 5 segundos
         setTimeout(function () {
             const alertList = document.querySelectorAll('.alert');
             alertList.forEach(function (alert) {

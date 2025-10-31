@@ -56,7 +56,7 @@ public class SecurityConfig {
                         // público
                         .requestMatchers("/","/homePage","/login", "/css/**", "/img/**").permitAll()
                         // rutas de ventas: solo USER
-                        .requestMatchers("/venderHelados", "/venderHelados/**", "/buscarCliente").hasRole("USER")
+                        .requestMatchers("/venderHelados", "/venderHelados/**", "/buscarCliente").hasAnyRole("USER","ADMIN")
                         //Todo lo demas: ADMIN
                         .anyRequest().hasRole("ADMIN"))
                 .formLogin(form -> form
